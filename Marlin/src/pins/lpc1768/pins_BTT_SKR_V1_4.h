@@ -66,7 +66,7 @@
 #define Z_DIAG_PIN                         P1_27  // Z-STOP
 #define E0_DIAG_PIN                        P1_26  // E0DET
 #define E1_DIAG_PIN                        P1_25  // E1DET
-
+#define I_DIAG_PIN                         E1_DIAG_PIN
 //
 // Limit Switches
 //
@@ -124,6 +124,17 @@
   #ifndef Z_STOP_PIN
     #define Z_STOP_PIN                     P1_27  // Z-STOP
   #endif
+#endif
+
+#ifdef I_STALL_SENSITIVITY
+  #define I_STOP_PIN                  I_DIAG_PIN
+  #if I_HOME_TO_MIN
+    #define I_MAX_PIN                     // P1_26  // E0DET
+  #else
+    #define I_MIN_PIN                     // P1_26  // E0DET
+  #endif
+#else
+  #define I_STOP_PIN                      // P1_29  // X-STOP
 #endif
 
 //
